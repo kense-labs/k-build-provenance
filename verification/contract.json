@@ -2,7 +2,7 @@
   "scope": "SLSA 构建来源证明签发器，要求隔离构建环境、固定源码提交、非空构建器 ID 与产物摘要，生成对应 SLSA 等级（L1/L2/L3）。",
   "domain": "源码固定性、隔离标志、构建器 ID 与产物摘要共 32 组来源证明签发。",
   "mutant": [
-    "    let level = core::slsa_level(hermetic, signed_builder);",
+    "    let level = build_provenance_core::slsa_level(hermetic, signed_builder);",
     "    let level = 3;"
   ]
 }

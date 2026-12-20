@@ -1,4 +1,4 @@
-namespace core;
+namespace build_provenance_core;
 
 import std;
 

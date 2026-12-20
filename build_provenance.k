@@ -1,7 +1,7 @@
 namespace build_provenance;
 
 import std;
-import .internal.core;
+import .internal.build_provenance_core;
 
 struct Provenance {
     ok:         bool = false,
@@ -23,6 +23,6 @@ fn attest_build(builder_id: const u8[:], subject_digest: i64, pinned_src: bool, 
     if !pinned_src {
         return Provenance { ok: false, rc: 2, slsa_level: 0 };
     }
-    let level = core::slsa_level(hermetic, signed_builder);
+    let level = build_provenance_core::slsa_level(hermetic, signed_builder);
     return Provenance { ok: true, rc: 0, slsa_level: level };
 }
