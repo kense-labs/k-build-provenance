@@ -1,6 +1,6 @@
 # k-build-provenance
 
-K0896 · 构建来源记录 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0896 · 构建来源记录 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SLSA 构建来源证明签发器，要求隔离构建环境、固定源码提交、非空构建器 ID 与产物摘要，生成对应 SLSA 等级（L1/L2/L3）。
 
@@ -11,7 +11,7 @@ SLSA 构建来源证明签发器，要求隔离构建环境、固定源码提交
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import build_provenance;`：
 
 ```sh
-k add kense-labs/k-build-provenance --version "^0.1.0"
+k add kense-labs/k-build-provenance --version "^0.1.1"
 k lock
 k audit
 ```

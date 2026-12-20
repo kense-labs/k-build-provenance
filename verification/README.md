@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `a5ee46ac239ea35c3c311ce984ae4aa455378696`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `4517b44263689ef40da1f0e6aa4e482494e9de9f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为SLSA 构建来源证明签发器，要求隔离构建环境、固定源码提交、非空构建器 ID 与产物摘要，生成对应 SLSA 等级（L1/L2/L3）。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 4 个，为假的有 28 个。
 - 输入边界为源码固定性、隔离标志、构建器 ID 与产物摘要共 32 组来源证明签发。
-- 契约文件 SHA-256 为 `345fc7b8f2d94b8f4c6a9082a3e621ed99110bed729ceda5a7e32826dd02e914`。
+- 契约文件 SHA-256 为 `5d0967d433c8319caa4f653e05a1bd1aaf5c896cdee66c2954c3720f0e4d0d5e`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    let level = core::slsa_level(hermetic, signed_builder);` 改为 `    let level = 3;` 后，第 28 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    let level = build_provenance_core::slsa_level(hermetic, signed_builder);` 改为 `    let level = 3;` 后，第 28 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
