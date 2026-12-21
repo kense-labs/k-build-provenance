@@ -9,14 +9,14 @@ struct Provenance {
     slsa_level: i64  = 0,
 }
 
-fn provenance_diagnostic(rc: i64) -> const u8[:] {
+inline fn provenance_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_builder_or_subject_digest"; }
     if rc == 2 { return "unpinned_source_revision"; }
     return "unknown_error";
 }
 
-fn attest_build(builder_id: const u8[:], subject_digest: i64, pinned_src: bool, hermetic: bool, signed_builder: bool) -> Provenance {
+inline fn attest_build(builder_id: const u8[:], subject_digest: i64, pinned_src: bool, hermetic: bool, signed_builder: bool) -> Provenance {
     if builder_id.len == 0 || subject_digest <= 0 {
         return Provenance { ok: false, rc: 1, slsa_level: 0 };
     }
